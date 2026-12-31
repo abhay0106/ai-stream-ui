@@ -1,36 +1,20 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# AI Stream UI
+
+A production-style **Next.js (App Router)** AI streaming interface demonstrating real-time LLM streaming, Zod-validated Generative UI tool calling, and modern React state management.
+
+## Key Features
+- **Real-Time SSE Streaming:** Token-by-token responses powered by the **Vercel AI SDK** (`useChat` + `streamText`) and **Gemini 3.5 Flash-Lite**, with `AbortController`-backed stream cancellation (`Stop` button).
+- **Generative UI (Tool Calling):** Strict **Zod schema** validation (`compareTech`) renders type-safe interactive React comparison cards directly inside the chat stream.
+- **Client State (Zustand):** Lightweight store managing UI filter mode (`All` / `Compare`), session message counter, and chat reset.
+- **Server State (TanStack Query):** Fetches and caches suggested prompts from `/api/prompts` with loading skeletons and retry handling.
+- **Resilient UX:** Error banners with one-click retry (`regenerate`), empty-state prompt chips, and clean responsive styling with Tailwind CSS & Lucide icons.
+
+## Tech Stack
+- **Framework:** Next.js (App Router), TypeScript, Tailwind CSS
+- **AI Layer:** Vercel AI SDK (`@ai-sdk/react`, `@ai-sdk/google`), Zod
+- **State Management:** Zustand, TanStack Query
 
 ## Getting Started
-
-First, run the development server:
-
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
-
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Install dependencies:
+   ```bash
+   npm install
